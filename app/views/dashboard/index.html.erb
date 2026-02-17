@@ -1,0 +1,27 @@
+<h1>투자 전략 대시보드</h1>
+
+<% if @strategies.empty? %>
+  <p>등록된 전략이 없습니다. <code>bin/rails db:seed</code>를 실행하세요.</p>
+<% else %>
+  <table>
+    <thead>
+      <tr>
+        <th>전략</th>
+        <th>설명</th>
+        <th>최근 수익률</th>
+        <th>최근 실행일</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @strategies.each do |strategy| %>
+        <% run = @latest_runs[strategy.id] %>
+        <tr>
+          <td><%= link_to strategy.name, strategy_path(strategy) %></td>
+          <td><%= strategy.description %></td>
+          <td><%= run ? number_to_percentage(run.return_rate, precision: 2) : '-' %></td>
+          <td><%= run ? l(run.executed_at, format: :short) : '-' %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

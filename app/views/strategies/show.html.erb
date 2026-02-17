@@ -1,0 +1,63 @@
+<h1><%= @strategy.name %></h1>
+<p><%= @strategy.description %></p>
+
+<% if flash[:notice].present? %>
+  <p style="color: green;"><%= flash[:notice] %></p>
+<% end %>
+
+<% if flash[:alert].present? %>
+  <p style="color: red;"><%= flash[:alert] %></p>
+<% end %>
+
+<h2>백테스트 파라미터</h2>
+<%= form_with model: @strategy, url: backtest_strategy_path(@strategy), method: :post, scope: :strategy, local: true do |f| %>
+  <p>
+    <%= f.label :symbol, '종목코드' %><br>
+    <%= f.text_field :symbol, value: @params['symbol'], required: true %>
+  </p>
+
+  <p>
+    <%= f.label :start_date, '시작일' %><br>
+    <%= f.date_field :start_date, value: @params['start_date'], required: true %>
+  </p>
+
+  <p>
+    <%= f.label :end_date, '종료일' %><br>
+    <%= f.date_field :end_date, value: @params['end_date'], required: true %>
+  </p>
+
+  <p>
+    <%= f.label :initial_capital, '초기 자본(원)' %><br>
+    <%= f.number_field :initial_capital, value: @params['initial_capital'], step: 10000, min: 1, required: true %>
+  </p>
+
+  <% if @strategy.slug == 'sma-crossover' %>
+    <p>
+      <%= f.label :short_window, '단기 이동평균 기간' %><br>
+      <%= f.number_field :short_window, value: @params['short_window'], min: 2, required: true %>
+    </p>
+
+    <p>
+      <%= f.label :long_window, '장기 이동평균 기간' %><br>
+      <%= f.number_field :long_window, value: @params['long_window'], min: 3, required: true %>
+    </p>
+  <% end %>
+
+  <p><%= f.submit '백테스트 실행' %></p>
+<% end %>
+
+<h2>최근 실행 결과</h2>
+<% if @latest_run.present? %>
+  <ul>
+    <li>종목코드: <%= @latest_run.symbol %></li>
+    <li>기간: <%= @latest_run.start_date %> ~ <%= @latest_run.end_date %></li>
+    <li>초기 자본: <%= number_with_delimiter(@latest_run.initial_capital.to_i) %>원</li>
+    <li>최종 자본: <%= number_with_delimiter(@latest_run.final_capital.to_i) %>원</li>
+    <li>수익률: <%= number_to_percentage(@latest_run.return_rate, precision: 2) %></li>
+    <li>실행일: <%= l(@latest_run.executed_at, format: :long) %></li>
+  </ul>
+<% else %>
+  <p>아직 실행 이력이 없습니다.</p>
+<% end %>
+
+<p><%= link_to '대시보드로 돌아가기', root_path %></p>
