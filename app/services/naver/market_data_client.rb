@@ -91,7 +91,8 @@ module Naver
     def mock_series(symbol:, start_date:, end_date:)
       start_at = Date.parse(start_date.to_s)
       end_at = Date.parse(end_date.to_s)
-      days = (start_at..end_at).to_a
+      days = trading_days_between(start_at, end_at)
+      raise ApiError, 'Mock series has no trading days in range.' if days.empty?
 
       seed = symbol.to_s.each_byte.sum + start_at.jd + end_at.jd
       random = Random.new(seed)
@@ -102,6 +103,10 @@ module Naver
         price = (price * (1.0 + drift)).round(2)
         { date: day, close: [price, 1000.0].max }
       end
+    end
+
+    def trading_days_between(start_at, end_at)
+      (start_at..end_at).select { |day| (1..5).include?(day.wday) }
     end
   end
 end

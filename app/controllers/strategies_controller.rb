@@ -20,8 +20,10 @@ class StrategiesController < ApplicationController
     end
 
     redirect_to strategy_path(@strategy), notice: '백테스트가 완료되었습니다.'
-  rescue ArgumentError, Naver::MarketDataClient::ApiError, ActiveRecord::RecordInvalid => e
-    render_backtest_error(submitted, e.message)
+  rescue ArgumentError, ActiveRecord::RecordInvalid => e
+    render_backtest_error(submitted, e.message, :unprocessable_entity)
+  rescue Naver::MarketDataClient::ApiError => e
+    render_backtest_error(submitted, e.message, :service_unavailable)
   end
 
   private
@@ -49,10 +51,10 @@ class StrategiesController < ApplicationController
     raise ArgumentError, 'initial_capital은 0보다 커야 합니다.' if params_hash['initial_capital'] <= 0
   end
 
-  def render_backtest_error(submitted, message)
+  def render_backtest_error(submitted, message, status)
     @params = @strategy.merged_params.merge(submitted || {})
     @latest_run = @strategy.backtest_runs.order(executed_at: :desc).first
     flash.now[:alert] = "백테스트 실행 실패: #{message}"
-    render :show, status: :unprocessable_entity
+    render :show, status: status
   end
 end
