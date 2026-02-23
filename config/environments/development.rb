@@ -59,9 +59,4 @@ Rails.application.configure do
   # routes, locales, etc. This feature depends on the listen gem.
   config.file_watcher = ActiveSupport::EventedFileUpdateChecker
 
-  # macOS bundled Ruby(2.6) + OpenSSL 환경에서 AES-GCM 쿠키 암호화가 실패할 수 있어
-  # 개발 환경에서만 legacy cipher를 사용한다.
-  config.action_dispatch.use_authenticated_cookie_encryption = false
-  config.active_support.use_authenticated_message_encryption = false
-  config.action_dispatch.encrypted_cookie_cipher = 'aes-256-cbc'
 end

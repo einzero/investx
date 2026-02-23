@@ -30,18 +30,14 @@
 - 마이그레이션: `db/migrate/*create_strategies*`, `db/migrate/*create_backtest_runs*`
 
 ## 개발 환경 제약
-- Ruby: `2.6.10`
-- Rails: `5.2.8.1`
-- gem 설치 경로는 로컬 워크스페이스 사용
-  - `.gem`, `vendor/bundle`
-- macOS 기본 Ruby/OpenSSL 호환 이슈 대응으로 개발 환경에서만 쿠키 암호화를 legacy 설정 사용
-  - `config/environments/development.rb` 참고
+- Ruby: `4.0.1`
+- Rails: `8.1.2` 계열
 
 ## 실행 명령
 ```bash
-GEM_HOME=$PWD/.gem GEM_PATH=$PWD/.gem BUNDLE_PATH=$PWD/vendor/bundle bundle install
-GEM_HOME=$PWD/.gem GEM_PATH=$PWD/.gem BUNDLE_PATH=$PWD/vendor/bundle bundle exec bin/rails db:migrate db:seed
-GEM_HOME=$PWD/.gem GEM_PATH=$PWD/.gem BUNDLE_PATH=$PWD/vendor/bundle bundle exec bin/rails server
+bundle install
+bin/rails db:migrate db:seed
+bin/rails server
 ```
 
 ## 네이버 API 작업 규칙

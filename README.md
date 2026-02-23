@@ -35,14 +35,14 @@
 
 ## 로컬 실행
 
-현재 저장소의 Ruby는 `2.6.10` 기준으로 의존성이 고정되어 있습니다.
-또한 개발 환경(`config/environments/development.rb`)에서만 쿠키 암호화를
-legacy cipher로 설정해 macOS 기본 Ruby/OpenSSL 환경에서도 서버가 동작하도록 맞췄습니다.
+현재 프로젝트 기준 버전:
+- Ruby `4.0.1`
+- Rails `8.1.2` 계열
 
 ```bash
-GEM_HOME=$PWD/.gem GEM_PATH=$PWD/.gem BUNDLE_PATH=$PWD/vendor/bundle bundle install
-GEM_HOME=$PWD/.gem GEM_PATH=$PWD/.gem BUNDLE_PATH=$PWD/vendor/bundle bundle exec bin/rails db:migrate db:seed
-GEM_HOME=$PWD/.gem GEM_PATH=$PWD/.gem BUNDLE_PATH=$PWD/vendor/bundle bundle exec bin/rails server
+bundle install
+bin/rails db:migrate db:seed
+bin/rails server
 ```
 
 브라우저에서 [http://localhost:3000](http://localhost:3000) 접속.
